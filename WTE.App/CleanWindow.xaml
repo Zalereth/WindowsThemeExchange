@@ -1,0 +1,80 @@
+<Window x:Class="WTE.App.CleanWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WTE.App"
+        Title="Clean up the themes folder" Width="760" Height="720" MinHeight="460" MinWidth="600" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" ResizeMode="CanResizeWithGrip" FontFamily="Segoe UI Variable Text, Segoe UI">
+    <DockPanel Margin="28,24,28,20">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Clean up the themes folder" Style="{StaticResource Title}" FontSize="26"/>
+            <TextBlock Style="{StaticResource Subtitle}" TextWrapping="Wrap"
+                       Text="Everything added to Windows' themes folder, by theme. Remove the ones you no longer use, or all of them."/>
+
+            <!-- What is always kept -->
+            <Border Background="{StaticResource Layer}" CornerRadius="10" Padding="14,10" Margin="0,16,0,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE72E;" Style="{StaticResource Icon}" Foreground="{StaticResource Good}" Margin="0,2,12,0" VerticalAlignment="Top"/>
+                    <StackPanel>
+                        <TextBlock Text="Windows' own themes are always kept" FontWeight="SemiBold"/>
+                        <TextBlock FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                   Text="Windows (light and dark), Windows Spotlight, Glow, Captured Motion, Sunrise, Flow, Aero Lite and the Aero style they use."/>
+                        <TextBlock x:Name="FolderText" FontSize="12" Foreground="{StaticResource Faint}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <DockPanel Margin="0,14,0,0">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Select all" Click="SelectAll_Click" Margin="0,0,8,0"/>
+                    <Button Content="Select none" Click="SelectNone_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="CountText" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource Muted}"/>
+            </DockPanel>
+        </StackPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" MinWidth="90"/>
+            <Button x:Name="RemoveSelected" DockPanel.Dock="Right" Click="RemoveSelected_Click" Margin="0,0,8,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="RemoveSelectedText" Text="Remove selected"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="RemoveAll" DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="RemoveAll_Click" Margin="0,0,8,0"
+                    ToolTip="Leaves only Windows' own themes">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE894;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                    <TextBlock Text="Remove all but Windows' own"/>
+                </StackPanel>
+            </Button>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                <TextBlock x:Name="StatusText" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                <ProgressBar x:Name="Busy" IsIndeterminate="True" Height="2" Margin="0,6,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+        </DockPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+            <ItemsControl x:Name="Items">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:CleanRow}">
+                        <Border Style="{StaticResource Tile}" Padding="14,10" Margin="0,0,0,6">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Selected}" VerticalAlignment="Center" Margin="0,0,10,0" Click="Row_Click"/>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding SizeText}" FontSize="12" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Item.Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="400"/>
+                                        <Border CornerRadius="9" Padding="7,1" Margin="8,0,0,0" Background="#CC5236C4" Visibility="{Binding InUseVisibility}" VerticalAlignment="Center">
+                                            <TextBlock Text="In use" FontSize="11" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Line}" FontSize="12" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

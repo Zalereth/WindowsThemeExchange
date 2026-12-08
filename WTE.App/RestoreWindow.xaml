@@ -1,0 +1,38 @@
+<Window x:Class="WTE.App.RestoreWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Restore Windows default" Width="640" Height="660" MinHeight="460" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" ResizeMode="CanResizeWithGrip" FontFamily="Segoe UI Variable Text, Segoe UI">
+    <DockPanel Margin="28,24,28,20">
+        <StackPanel DockPanel.Dock="Top">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="40" Height="40" CornerRadius="10" Background="#33107C10" Margin="0,0,14,0">
+                    <TextBlock Text="&#xE777;" Style="{StaticResource Icon}" FontSize="18" HorizontalAlignment="Center" Foreground="#6CCB5F"/>
+                </Border>
+                <TextBlock x:Name="Heading" Text="Restore Windows default" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock x:Name="Intro" Style="{StaticResource Subtitle}" Margin="0,10,0,0"
+                       Text="Puts Windows back the way it looks out of the box. Everything below was added by Theme Exchange; nothing else on your PC is touched."/>
+        </StackPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="CancelButton" Content="Cancel" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button x:Name="RestoreButton" Style="{StaticResource Primary}" Click="Restore_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE777;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="RestoreText" Text="Restore"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                <TextBlock x:Name="StatusText" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                <ProgressBar x:Name="Busy" IsIndeterminate="True" Height="2" Margin="0,6,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+        </DockPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,18,0,0">
+            <StackPanel x:Name="Rows"/>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,86 @@
+<Window x:Class="WTE.App.ScanWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WTE.App"
+        Title="Scan a folder" Width="820" Height="740" MinHeight="460" MinWidth="620" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" ResizeMode="CanResizeWithGrip" FontFamily="Segoe UI Variable Text, Segoe UI">
+    <DockPanel Margin="28,24,28,20">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Scan a folder" Style="{StaticResource Title}" FontSize="26"/>
+            <TextBlock Style="{StaticResource Subtitle}"
+                       Text="Finds everything this app can use: themes, wallpapers, icons, pointers, fonts and skins, loose or in .zip, .7z and .rar files. Nothing changes until you review it."/>
+
+            <!-- Where -->
+            <Border Background="{StaticResource Layer}" CornerRadius="10" Padding="14,10" Margin="0,16,0,0">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Click="Folder_Click" Margin="12,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8DA;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                            <TextBlock Text="Another folder…"/>
+                        </StackPanel>
+                    </Button>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                        <RadioButton x:Name="PlaceDownloads" Style="{StaticResource Chip}" GroupName="place" Content="Downloads" Checked="Place_Checked"/>
+                        <RadioButton x:Name="PlaceDesktop" Style="{StaticResource Chip}" GroupName="place" Content="Desktop" Checked="Place_Checked"/>
+                        <RadioButton x:Name="PlacePictures" Style="{StaticResource Chip}" GroupName="place" Content="Pictures" Checked="Place_Checked"/>
+                    </StackPanel>
+                    <TextBlock x:Name="FolderText" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12" Foreground="{StaticResource Muted}"
+                               TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+            </Border>
+
+            <!-- What -->
+            <DockPanel Margin="0,14,0,0">
+                <WrapPanel x:Name="Kinds" VerticalAlignment="Center">
+                    <RadioButton Style="{StaticResource Chip}" GroupName="kind" Content="Everything" Tag="" IsChecked="True" Checked="Filter_Changed"/>
+                    <RadioButton Style="{StaticResource Chip}" GroupName="kind" Content="Themes" Tag="themes" Checked="Filter_Changed"/>
+                    <RadioButton Style="{StaticResource Chip}" GroupName="kind" Content="Wallpapers" Tag="wallpapers" Checked="Filter_Changed"/>
+                    <RadioButton Style="{StaticResource Chip}" GroupName="kind" Content="Icons" Tag="icons" Checked="Filter_Changed"/>
+                    <RadioButton Style="{StaticResource Chip}" GroupName="kind" Content="Pointers" Tag="pointers" Checked="Filter_Changed"/>
+                    <RadioButton Style="{StaticResource Chip}" GroupName="kind" Content="Fonts and skins" Tag="extras" Checked="Filter_Changed"/>
+                </WrapPanel>
+            </DockPanel>
+        </StackPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <Button DockPanel.Dock="Right" Content="Close" IsCancel="True" MinWidth="90"/>
+            <CheckBox x:Name="ShowAll" DockPanel.Dock="Right" Content="Show ones already added" VerticalAlignment="Center" Margin="0,0,16,0" Click="Filter_Changed"/>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                <TextBlock x:Name="StatusText" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                <ProgressBar x:Name="Busy" IsIndeterminate="True" Height="2" Margin="0,6,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+        </DockPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,14,0,0">
+            <ItemsControl x:Name="Items">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:FoundPack}">
+                        <Border Style="{StaticResource Tile}" Padding="16,12" Margin="0,0,0,8">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="10" Background="{Binding GlyphBrush}" Margin="0,0,14,0" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="18" Foreground="{Binding GlyphForeground}" HorizontalAlignment="Center"/>
+                                </Border>
+                                <Grid DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0">
+                                    <Button Style="{StaticResource Primary}" Content="Review" Tag="{Binding}" Click="Review_Click" MinWidth="96"
+                                            Visibility="{Binding NewVisibility}"/>
+                                    <Button Content="Review again" Tag="{Binding}" Click="Review_Click" MinWidth="96"
+                                            Visibility="{Binding AddedVisibility}"/>
+                                </Grid>
+                                <StackPanel VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="440"/>
+                                        <Border CornerRadius="9" Padding="7,1" Margin="8,0,0,0" Background="{Binding BadgeBrush}" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Badge}" FontSize="11" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Line}" FontSize="12" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="#C6B8FF" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

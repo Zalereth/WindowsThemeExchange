@@ -1,0 +1,81 @@
+<UserControl x:Class="WTE.App.PatcherPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="36,28,36,28" MaxWidth="980" HorizontalAlignment="Left">
+            <TextBlock Text="Patcher" Style="{StaticResource Title}"/>
+            <TextBlock Style="{StaticResource Subtitle}"
+                       Text="Windows only loads visual styles signed by Microsoft. SecureUxTheme lifts that check so aftermarket styles can load. Theme Exchange sets it up for you. Wallpapers, colors, cursors and icons work without it."/>
+
+            <!-- Status and the one thing to do -->
+            <Border Style="{StaticResource Panel}" Margin="0,24,0,0" Padding="24">
+                <DockPanel>
+                    <Border x:Name="StatusIconBg" DockPanel.Dock="Left" Width="56" Height="56" CornerRadius="28" VerticalAlignment="Top" Margin="0,0,20,0">
+                        <TextBlock x:Name="StatusIcon" Style="{StaticResource Icon}" FontSize="26" HorizontalAlignment="Center"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock x:Name="StatusTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="StatusBody" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="20"/>
+
+                        <StackPanel x:Name="Working" Visibility="Collapsed" Margin="0,18,0,0">
+                            <ProgressBar IsIndeterminate="True" Height="4" MaxWidth="420" HorizontalAlignment="Left" Width="420"/>
+                            <TextBlock x:Name="WorkingText" Margin="0,10,0,0" Foreground="{StaticResource Muted}"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="Actions" Orientation="Horizontal" Margin="0,18,0,0">
+                            <Button x:Name="MainButton" Style="{StaticResource Primary}" Padding="20,8" Click="Main_Click"/>
+                            <Button x:Name="RecheckButton" Content="Check again" Margin="10,0,0,0" Click="Recheck_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="Status" Foreground="{StaticResource Muted}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Windows releases -->
+            <TextBlock Text="Windows 11 releases" FontSize="18" FontWeight="SemiBold" Margin="0,32,0,4"/>
+            <TextBlock Style="{StaticResource Subtitle}" Margin="0,0,0,14"
+                       Text="Aftermarket styles are built for a Windows release and often break on another family, so packs ship one version per release; Import picks the one for this PC. SecureUxTheme supports Windows 11 from its first release through 24H2, and is untested on newer ones."/>
+            <Border Style="{StaticResource Panel}" Padding="0">
+                <ItemsControl x:Name="Releases">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="20,12" Background="{Binding Highlight}" BorderBrush="{StaticResource Stroke}" BorderThickness="0,0,0,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="110"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Build}" Foreground="{StaticResource Muted}"/>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{Binding SupportBrush}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Support}"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="3" Text="{Binding Note}" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <!-- Staying safe -->
+            <TextBlock Text="Before you apply an aftermarket theme" FontSize="18" FontWeight="SemiBold" Margin="0,32,0,12"/>
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap" LineHeight="22">
+                        <Run Text="•  Use a version made for your release (shown on each card in the Library)."/><LineBreak/>
+                        <Run Text="•  Import only packs from authors you trust. Theme Exchange copies only theme files (styles, pictures, cursors, icons, sounds), never programs."/><LineBreak/>
+                        <Run Text="•  If Windows gets stuck at sign-in after a change, the SecureUxTheme help pages explain how to recover."/>
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Content="SecureUxTheme help" Margin="0,0,8,0" Click="Wiki_Click"/>
+                        <Button Content="SecureUxTheme on GitHub" Click="GitHub_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

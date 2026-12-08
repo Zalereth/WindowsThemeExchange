@@ -1,0 +1,140 @@
+<UserControl x:Class="WTE.App.ToolkitPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WTE.App">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type local:ToolCard}">
+            <Border Style="{StaticResource Tile}" Padding="18">
+                <DockPanel>
+                    <!-- Name, maker, state -->
+                    <DockPanel DockPanel.Dock="Top">
+                        <Border DockPanel.Dock="Left" Width="44" Height="44" CornerRadius="10" Background="{Binding TileBrush}" Margin="0,0,12,0">
+                            <Grid>
+                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center" Foreground="White"
+                                           Visibility="{Binding GlyphVisibility}"/>
+                                <Image Source="{Binding Icon}" Width="32" Height="32"/>
+                            </Grid>
+                        </Border>
+                        <Border DockPanel.Dock="Right" VerticalAlignment="Top" CornerRadius="10" Padding="8,2" Background="{Binding PillBrush}">
+                            <TextBlock Text="{Binding PillText}" FontSize="11" Foreground="White"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                            <TextBlock Text="{Binding Tool.Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding ByText}" FontSize="12" Foreground="#C6B8FF" TextTrimming="CharacterEllipsis" ToolTip="{Binding ByText}"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Actions -->
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE712;" ToolTip="More" Tag="{Binding}" Click="More_Click"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Primary}" Tag="{Binding}" Click="Main_Click" IsEnabled="{Binding Idle}"
+                                    Visibility="{Binding MainVisibility}" Margin="0,0,8,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding MainGlyph}" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding MainText}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Tag="{Binding}" Click="Open_Click" Visibility="{Binding OpenVisibility}" IsEnabled="{Binding Idle}"
+                                    ToolTip="Start, stop and set it up here">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE9E9;" Style="{StaticResource Icon}" FontSize="12"/>
+                                    <TextBlock Text="Control" Margin="8,0,0,0" Visibility="{Binding OpenLabelVisibility}"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <StackPanel Margin="0,12,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6" Visibility="{Binding RunVisibility}">
+                            <Ellipse Width="7" Height="7" Fill="{Binding RunBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                            <TextBlock Text="{Binding RunText}" FontSize="12" Foreground="{Binding RunBrush}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Tool.What}" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding UsedByText}" FontSize="12" Foreground="{StaticResource Faint}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding UsedByVisibility}"/>
+                        <TextBlock Text="{Binding Status}" FontSize="12" Foreground="{Binding StatusBrush}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding StatusVisibility}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type local:FontCard}">
+            <Border Margin="0,0,10,10" Background="{StaticResource Card}" CornerRadius="18" BorderBrush="{StaticResource Stroke}" BorderThickness="1"
+                    Padding="14,6,6,6">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE8D2;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,0,10,0"/>
+                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding UsedBy}" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource Faint}" Margin="8,0,10,0"/>
+                    <Button Style="{StaticResource Primary}" Padding="12,3" Tag="{Binding}" Click="Font_Click" Visibility="{Binding InstallVisibility}"
+                            IsEnabled="{Binding Idle}" Content="{Binding ButtonText}"/>
+                    <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="{StaticResource Good}" Margin="2,0,10,0"
+                               Visibility="{Binding DoneVisibility}" ToolTip="Installed"/>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <DockPanel Margin="36,28,20,20">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,16,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="CheckButton" Margin="0,0,8,0" Click="Check_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                        <TextBlock Text="Check for updates"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="UpdateAllButton" Style="{StaticResource Primary}" Click="UpdateAll_Click" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE896;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="UpdateAllText" Text="Update all"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Toolkit" Style="{StaticResource Title}"/>
+                <TextBlock Style="{StaticResource Subtitle}"
+                           Text="The apps themes pair with. Installed, kept up to date and set up the way each theme's author intended."/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- The two automatic behaviours, side by side in one quiet strip. -->
+        <Border DockPanel.Dock="Top" Margin="0,18,16,0" Background="{StaticResource Layer}" BorderBrush="{StaticResource Stroke}" BorderThickness="1"
+                CornerRadius="10" Padding="16,10">
+            <WrapPanel>
+                <CheckBox x:Name="AutoSetupBox" Margin="0,0,28,0" Click="AutoSetup_Click"
+                          Content="Set up what a theme recommends without asking"
+                          ToolTip="When a theme recommends free apps and fonts, they are installed and set up without asking first"/>
+                <CheckBox x:Name="AutoUpdateBox" Click="AutoUpdate_Click"
+                          Content="Update apps and Windhawk mods by themselves"
+                          ToolTip="Checked once a day. Updates every installed app here, and Windhawk's mods, including Resource Redirect for icons. Mods keep their settings and stay on or off as they are."/>
+            </WrapPanel>
+        </Border>
+
+        <StackPanel DockPanel.Dock="Top" Margin="0,14,16,14">
+            <TextBlock x:Name="Summary" FontSize="12" Foreground="{StaticResource Muted}"/>
+            <ProgressBar x:Name="Busy" IsIndeterminate="True" Height="2" Margin="0,8,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+            <StackPanel>
+                <ItemsControl x:Name="Tools" Margin="0,0,16,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><local:CardGrid MinItemWidth="300"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <StackPanel x:Name="FontsPanel" Margin="0,12,0,0">
+                    <TextBlock Text="Fonts your themes use" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="Installed for you only, from their makers. No administrator permission needed." Foreground="{StaticResource Muted}" Margin="0,2,0,12"/>
+                    <ItemsControl x:Name="Fonts">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

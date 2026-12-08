@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WTE.App/WTE.App.csproj" />
+  <Project Path="WTE.Core/WTE.Core.csproj" />
+  <Project Path="WTE.Tests/WTE.Tests.csproj" />
+</Solution>

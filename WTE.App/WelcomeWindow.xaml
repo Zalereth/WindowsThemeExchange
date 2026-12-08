@@ -1,0 +1,205 @@
+<Window x:Class="WTE.App.WelcomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Welcome to Theme Exchange" Width="720" Height="700" MinHeight="560" MinWidth="600"
+        WindowStartupLocation="CenterScreen" Icon="/Assets/app.ico" ResizeMode="CanResizeWithGrip"
+        FontFamily="Segoe UI Variable Text, Segoe UI">
+    <Window.Resources>
+        <!-- One feature line: icon tile, title, text. -->
+        <Style x:Key="Tile" TargetType="Border">
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
+        <Style x:Key="Choice" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Window}}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Box" Background="{StaticResource Layer}" BorderBrush="{StaticResource Stroke}" BorderThickness="1.5"
+                                CornerRadius="8" Padding="18,14" Margin="0,0,0,10" Cursor="Hand">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{StaticResource CardHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="36,28,36,24">
+        <!-- Step dots and buttons -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,18,0,0">
+            <StackPanel x:Name="Dots" Orientation="Horizontal" VerticalAlignment="Center"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BackButton" Content="Back" Margin="0,0,8,0" Click="Back_Click" Visibility="Hidden"/>
+                <Button x:Name="LibraryButton" Content="Open my library" Margin="0,0,8,0" Click="Library_Click" Visibility="Collapsed"/>
+                <Button x:Name="NextButton" Style="{StaticResource Primary}" MinWidth="120" Click="Next_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="NextText" Text="Get started"/>
+                        <TextBlock x:Name="NextIcon" Text="&#xE72A;" Style="{StaticResource Icon}" FontSize="12" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </DockPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+            <TextBlock x:Name="StatusText" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+            <ProgressBar x:Name="Busy" IsIndeterminate="True" Height="2" Margin="0,6,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <!-- 1. What it does, this PC, install -->
+                <StackPanel x:Name="Step1">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Assets/logo-512.png" Width="84" Height="84" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <StackPanel Margin="18,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Welcome to Theme Exchange" FontSize="26" FontWeight="SemiBold"/>
+                            <TextBlock Text="Artists' themes for Windows 11, without the hard parts." Foreground="{StaticResource Muted}" FontSize="14" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,26,0,0">
+                        <DockPanel Margin="0,0,0,16">
+                            <Border Style="{StaticResource Tile}" Background="#337A5CFF">
+                                <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="17" HorizontalAlignment="Center" Foreground="#B9A8FF"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Find" FontWeight="SemiBold"/>
+                                <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                           Text="One search across GitHub, DeviantArt and Wallhaven. Get a theme with one click, and the artist's name and page come with it."/>
+                            </StackPanel>
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,16">
+                            <Border Style="{StaticResource Tile}" Background="#332FB5FF">
+                                <TextBlock Text="&#xE90F;" Style="{StaticResource Icon}" FontSize="17" HorizontalAlignment="Center" Foreground="#7FD3FF"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Set up" FontWeight="SemiBold"/>
+                                <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                           Text="Many themes need more than a theme file: apps like StartAllBack, Windhawk or Tacky Borders, fonts, Rainmeter skins. Theme Exchange reads the artist's instructions, installs what's needed and sets it the way the artist describes. Its Toolkit keeps those apps up to date, so you don't have to manage five programs."/>
+                            </StackPanel>
+                        </DockPanel>
+                        <DockPanel>
+                            <Border Style="{StaticResource Tile}" Background="#33107C10">
+                                <TextBlock Text="&#xE777;" Style="{StaticResource Icon}" FontSize="17" HorizontalAlignment="Center" Foreground="#6CCB5F"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Undo" FontWeight="SemiBold"/>
+                                <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                           Text="It keeps a record of everything it adds. Restore Windows default (in your library) puts Windows back the way it was, and lets you pick what goes: settings, fonts, skins, apps."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource Panel}" Padding="16,12" Margin="0,26,0,0">
+                        <DockPanel>
+                            <Ellipse x:Name="PcDot" Width="9" Height="9" Margin="0,6,12,0" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                            <StackPanel>
+                                <TextBlock x:Name="PcText" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="PcDetail" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <Border x:Name="InstallRow" Style="{StaticResource Panel}" Padding="16,12" Margin="0,10,0,0">
+                        <DockPanel>
+                            <CheckBox x:Name="InstallBox" IsChecked="True" DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,2,12,0" MinWidth="0"/>
+                            <StackPanel>
+                                <TextBlock x:Name="InstallTitle" Text="Install Theme Exchange on this PC" FontWeight="SemiBold"/>
+                                <TextBlock FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                           Text="Adds it to the Start menu and to Settings › Apps, where it can be uninstalled like any app. Just for you, so no administrator permission is needed."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 2. SecureUxTheme -->
+                <StackPanel x:Name="Step2" Visibility="Collapsed">
+                    <TextBlock Text="One thing Windows needs" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock Style="{StaticResource Subtitle}" FontSize="14" Margin="0,8,0,0"
+                               Text="Windows only loads themes signed by Microsoft. Artists' themes need a small, free helper called SecureUxTheme."/>
+
+                    <Border Style="{StaticResource Panel}" Padding="18,16" Margin="0,22,0,0">
+                        <StackPanel>
+                            <DockPanel>
+                                <Border Style="{StaticResource Tile}" Background="#332FB5FF">
+                                    <TextBlock Text="&#xE83D;" Style="{StaticResource Icon}" FontSize="17" HorizontalAlignment="Center" Foreground="#7FD3FF"/>
+                                </Border>
+                                <StackPanel>
+                                    <TextBlock Text="SecureUxTheme, by namazso" FontWeight="SemiBold"/>
+                                    <TextBlock FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               Text="Open source (LGPL-2.1), used by most Windows theme artists. It lets Windows load their themes without changing any system file, so Windows Update keeps working."/>
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Margin="56,14,0,0" TextWrapping="Wrap" FontSize="12.5" LineHeight="20">
+                                <Run Text="What happens:" FontWeight="SemiBold"/><LineBreak/>
+                                <Run Text="1.  Theme Exchange downloads it through winget, Windows' own app installer."/><LineBreak/>
+                                <Run Text="2.  Windows asks for permission once."/><LineBreak/>
+                                <Run Text="3.  A restart finishes it. Theme Exchange can apply your theme by itself after the restart."/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Panel}" Padding="16,12" Margin="0,10,0,0">
+                        <DockPanel>
+                            <Ellipse x:Name="PatcherDot" Width="9" Height="9" Margin="0,6,12,0" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                            <Button x:Name="PatcherButton" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Set it up now" Click="Patcher_Click" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            <StackPanel>
+                                <TextBlock x:Name="PatcherText" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="PatcherDetail" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 3. Recommended apps and fonts -->
+                <StackPanel x:Name="Step3" Visibility="Collapsed">
+                    <TextBlock Text="When a theme needs more" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock Style="{StaticResource Subtitle}" FontSize="14" Margin="0,8,0,0"
+                               Text="Theme packs often come with a README listing apps, fonts and settings. What should Theme Exchange do with them?"/>
+
+                    <StackPanel Margin="0,22,0,0">
+                        <RadioButton x:Name="AutoChoice" Style="{StaticResource Choice}" GroupName="Setup" IsChecked="True">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Set everything up for me" FontWeight="SemiBold"/>
+                                    <Border Style="{StaticResource Badge}" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Recommended" FontSize="11"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                           Text="The free apps and fonts the artist recommends are installed and set the way they describe, while you watch a checklist. Paid apps are only ever installed if you pick them."/>
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="AskChoice" Style="{StaticResource Choice}" GroupName="Setup">
+                            <StackPanel>
+                                <TextBlock Text="Ask me each time" FontWeight="SemiBold"/>
+                                <TextBlock FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                           Text="Shows the same checklist and waits for you to pick."/>
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <Border Background="#1A107C10" BorderBrush="#40107C10" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,8,0,0">
+                        <DockPanel>
+                            <TextBlock Text="&#xE777;" Style="{StaticResource Icon}" FontSize="16" Foreground="#6CCB5F" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                            <TextBlock TextWrapping="Wrap" FontSize="12.5"
+                                       Text="Changed your mind later? Library › Windows default puts back Windows' own look and lets you remove the settings, fonts, skins and apps Theme Exchange added. Apps you had before are never touched."/>
+                        </DockPanel>
+                    </Border>
+                    <TextBlock Text="You can change this any time in Toolkit." FontSize="12" Foreground="{StaticResource Faint}" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,47 @@
+# Builds Theme Exchange and publishes a GitHub release when a version tag (v1.2.3) is pushed.
+# The app's built-in updater reads these releases: it looks for ThemeExchange-win-x64.exe / ThemeExchange-win-arm64.exe
+# and checks each download against its SHA-256.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test WTE.Tests -c Release
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          New-Item -ItemType Directory -Force dist | Out-Null
+          foreach ($rid in "win-x64", "win-arm64") {
+            dotnet publish WTE.App -c Release -r $rid --self-contained `
+              -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
+              -p:DebugType=none -p:Version=$version -o "out/$rid"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $exe = "dist/ThemeExchange-$rid.exe"
+            Copy-Item "out/$rid/ThemeExchange.exe" $exe
+            $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  ThemeExchange-$rid.exe" | Set-Content -NoNewline "$exe.sha256"
+          }
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/* --title "Theme Exchange ${{ github.ref_name }}" --generate-notes

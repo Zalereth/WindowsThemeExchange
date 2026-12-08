@@ -1,0 +1,21 @@
+<UserControl x:Class="WTE.App.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,20,0">
+        <StackPanel Margin="36,28,16,28" MaxWidth="900" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Assets/logo-512.png" Width="72" Height="72" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Margin="18,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Windows Theme Exchange" Style="{StaticResource Title}"/>
+                    <TextBlock x:Name="Version" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                    <Button x:Name="UninstallButton" Content="Uninstall Theme Exchange…" Margin="0,8,0,0" HorizontalAlignment="Left"
+                            Padding="10,4" FontSize="12" Click="Uninstall_Click" Visibility="Collapsed"/>
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Style="{StaticResource Subtitle}" Margin="0,16,0,0" FontSize="14"
+                       Text="A theme manager for Windows 11, made so the people who create themes get the credit. Everything below made this app, or the themes on this PC, possible. Thank you."/>
+
+            <StackPanel x:Name="Sections" Margin="0,8,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
