@@ -78,7 +78,7 @@ dotnet run --project WTE.App
 
 Run the checks with `dotnet test`. Needs the .NET 10 SDK on Windows.
 
-To release, commit and run `.scriptselease.ps1 1.2.0`. It runs the tests, builds self-contained single-file exes for x64 and ARM64, tags the version, and publishes them with their checksums as a GitHub release, which the app's updater picks up. Needs the GitHub CLI (`gh`), signed in. To have GitHub build releases instead, move [scripts/release-workflow.yml](scripts/release-workflow.yml) to `.github/workflows/release.yml`. Pushing workflow files needs the `workflow` permission (`gh auth refresh -s workflow`).
+To release, commit and run `.\scripts\release.ps1 1.2.0`. It runs the tests, builds self-contained single-file exes for x64 and ARM64, tags the version, and publishes them with their checksums as a GitHub release, which the app's updater picks up. Needs the GitHub CLI (`gh`), signed in. To have GitHub build releases instead, move [scripts/release-workflow.yml](scripts/release-workflow.yml) to `.github/workflows/release.yml`. Pushing workflow files needs the `workflow` permission (`gh auth refresh -s workflow`).
 
 ## License
 
