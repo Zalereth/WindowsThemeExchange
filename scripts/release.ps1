@@ -39,9 +39,9 @@ foreach ($rid in "win-x64", "win-arm64") {
 
 git tag $tag
 git push origin $tag
-$args = @($tag) + (Get-ChildItem $dist).FullName + @("--title", "Theme Exchange $tag", "--generate-notes")
-if ($Draft) { $args += "--draft" }
-gh release create @args
+$ghArgs = @($tag) + (Get-ChildItem $dist).FullName + @("--title", "Theme Exchange $tag", "--generate-notes")
+if ($Draft) { $ghArgs += "--draft" }
+gh release create @ghArgs
 if ($LASTEXITCODE -ne 0) { throw "Publishing the release failed." }
 Remove-Item (Join-Path $root "out") -Recurse -Force -ErrorAction SilentlyContinue
 Write-Host "Released $tag"
