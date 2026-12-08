@@ -40,7 +40,7 @@ public static class Updater
             ActivityLog.Current.Add(ActivityKind.Tool, "Theme Exchange",
                 $"Updated{(UpdatedFrom is { } from ? $" from {from}" : "")} to {AppUpdate.Current}");
         }
-        AppUpdate.CleanUp(exe);
+        _ = AppUpdate.CleanUpAsync(exe);
     }
 
     /// <summary>The daily check, quietly. Returns a line to show when there is something new.</summary>

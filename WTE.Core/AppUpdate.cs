@@ -186,4 +186,17 @@ public static class AppUpdate
         if (exe is not null) try { File.Delete(exe + ".old"); } catch (Exception) { }
         try { if (Directory.Exists(Staging)) Directory.Delete(Staging, true); } catch (Exception) { }
     }
+
+    /// <summary>
+    /// Right after an update the previous version may still be closing, holding its file: keeps trying for a minute.
+    /// </summary>
+    public static async Task CleanUpAsync(string? exe)
+    {
+        for (var i = 0; i < 30; i++)
+        {
+            CleanUp(exe);
+            if (exe is null || !File.Exists(exe + ".old")) return;
+            await Task.Delay(TimeSpan.FromSeconds(2));
+        }
+    }
 }
